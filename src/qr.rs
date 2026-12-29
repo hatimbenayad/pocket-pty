@@ -96,7 +96,9 @@ pub fn render_startup_banner(
     }
 
     if ansi_colors {
-        out.push_str("\x1b[2m────────────────────────────────────────────────────────────\x1b[0m\n");
+        out.push_str(
+            "\x1b[2m────────────────────────────────────────────────────────────\x1b[0m\n",
+        );
     } else {
         out.push_str("------------------------------------------------------------\n");
     }
@@ -120,9 +122,7 @@ mod tests {
         let expected_width = lines[0].chars().count();
         for line in &lines {
             assert_eq!(line.chars().count(), expected_width);
-            assert!(line
-                .chars()
-                .all(|c| matches!(c, '█' | '▀' | '▄' | ' ')));
+            assert!(line.chars().all(|c| matches!(c, '█' | '▀' | '▄' | ' ')));
         }
 
         // Top and bottom rows should contain the quiet zone boundary cleanly.

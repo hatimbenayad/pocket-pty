@@ -51,10 +51,18 @@ async fn run(cli: Cli) -> Result<ExitCode> {
 
     let listener = TcpListener::bind((binding.bind_ip, cli.port))
         .await
-        .with_context(|| format!("failed to bind HTTP server on {}:{}", binding.bind_ip, cli.port))?;
-    let local_addr = listener.local_addr().context("failed to inspect bound socket address")?;
+        .with_context(|| {
+            format!(
+                "failed to bind HTTP server on {}:{}",
+                binding.bind_ip, cli.port
+            )
+        })?;
+    let local_addr = listener
+        .local_addr()
+        .context("failed to inspect bound socket address")?;
 
-    let session_url = net::build_session_url(binding.advertise_ip, local_addr.port(), token.as_str());
+    let session_url =
+        net::build_session_url(binding.advertise_ip, local_addr.port(), token.as_str());
     let command_display = cli.command.join(" ");
     let ansi_colors = io::stdout().is_terminal();
 
@@ -138,9 +146,7 @@ async fn run(cli: Cli) -> Result<ExitCode> {
     let _ = tokio::time::timeout(Duration::from_secs(2), server_task).await;
     detector_task.abort();
 
-    let exit_u8 = child_exit_code
-        .map(|code| (code & 0xff) as u8)
-        .unwrap_or(0);
+    let exit_u8 = child_exit_code.map(|code| (code & 0xff) as u8).unwrap_or(0);
     Ok(ExitCode::from(exit_u8))
 }
 
@@ -193,10 +199,7 @@ async fn run_doctor() -> Result<ExitCode> {
         }
         Err(err) => {
             all_ok = false;
-            println!(
-                "  [FAIL] TCP port binding on {}: {err}",
-                binding.bind_ip
-            );
+            println!("  [FAIL] TCP port binding on {}: {err}", binding.bind_ip);
         }
     }
 

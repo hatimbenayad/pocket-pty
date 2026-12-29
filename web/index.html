@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09090b">
+  <meta name="referrer" content="no-referrer">
+  <title>pocket-pty</title>
+  <link rel="stylesheet" href="/style.css?token=__POCKET_PTY_TOKEN__">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand-group">
+        <span class="brand-mark" aria-hidden="true">&gt;_</span>
+        <div class="brand-meta">
+          <div class="brand-row">
+            <span class="brand-name">pocket-pty</span>
+            <span id="readonly-pill" class="pill pill-muted hidden">Read-only</span>
+          </div>
+          <span id="cmd-label" class="cmd-label" title="">Connecting…</span>
+        </div>
+      </div>
+
+      <div id="status-pill" class="status-pill status-connecting" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="status-text">Connecting…</span>
+      </div>
+    </header>
+
+    <section id="alert-banner" class="alert-banner hidden" role="alert" aria-live="assertive">
+      <div class="alert-body">
+        <div class="alert-eyebrow">
+          <span class="alert-beacon" aria-hidden="true"></span>
+          <span>Waiting for input</span>
+        </div>
+        <p id="alert-prompt" class="alert-prompt"></p>
+      </div>
+      <button id="alert-dismiss" class="icon-btn" type="button" aria-label="Dismiss alert">×</button>
+    </section>
+
+    <main id="terminal-wrap" class="terminal-wrap">
+      <div id="terminal" class="terminal" role="log" aria-live="off">
+        <div id="terminal-history" class="terminal-history"></div>
+        <div id="terminal-active" class="term-line"></div>
+      </div>
+
+      <button id="scroll-bottom-btn" class="jump-bottom hidden" type="button">
+        ↓ Jump to live
+      </button>
+
+      <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer id="dock" class="dock">
+      <div id="controls-panel" class="controls-panel">
+        <div class="decision-row">
+          <button id="btn-approve" class="btn btn-approve" type="button">
+            <span class="btn-title">Approve</span>
+            <span class="btn-hint">y ↵</span>
+          </button>
+          <button id="btn-reject" class="btn btn-reject" type="button">
+            <span class="btn-title">Reject</span>
+            <span class="btn-hint">n ↵</span>
+          </button>
+        </div>
+
+        <div class="keys-row" role="group" aria-label="Quick terminal keys">
+          <button class="key-btn" type="button" data-seq="enter">Enter</button>
+          <button class="key-btn" type="button" data-seq="esc">Esc</button>
+          <button class="key-btn key-danger" type="button" data-seq="ctrl_c">Ctrl+C</button>
+          <button class="key-btn" type="button" data-seq="up" aria-label="Arrow Up">↑</button>
+          <button class="key-btn" type="button" data-seq="down" aria-label="Arrow Down">↓</button>
+        </div>
+
+        <form id="composer" class="composer" autocomplete="off">
+          <input
+            id="prompt-input"
+            class="prompt-input"
+            type="text"
+            placeholder="Send follow-up instruction…"
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="sentences"
+            spellcheck="false"
+            enterkeyhint="send"
+          >
+          <button id="btn-send" class="btn-send" type="submit">Send</button>
+        </form>
+      </div>
+
+      <div id="readonly-footer" class="readonly-footer hidden">
+        Mirror-only session (<code class="inline-code">--read-only</code>). Mobile keystrokes are disabled.
+      </div>
+    </footer>
+  </div>
+
+  <script src="/app.js?token=__POCKET_PTY_TOKEN__"></script>
+</body>
+</html>

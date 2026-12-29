@@ -1,5 +1,9 @@
 # pocket-pty
 
+[![CI](https://github.com/hatimbenayad/pocket-pty/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hatimbenayad/pocket-pty/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/hatimbenayad/=2563eb)](https://github.com/hatimbenayad/pocket-pty/releases/latest)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **Scan a QR code to monitor and approve any local terminal coding agent from your phone — zero accounts, 100% local.**
 
 When you step away during a long run with Claude Code, Codex, OpenCode, or any interactive CLI/TUI, the agent inevitably stalls two minutes later asking `Allow bash command? [y/n]`.
@@ -20,6 +24,27 @@ When you step away during a long run with Claude Code, Codex, OpenCode, or any i
 ---
 
 ## Quick Start
+
+### Install Prebuilt Binary (No Rust Toolchain Needed)
+
+**macOS (Apple Silicon):**
+```sh
+curl -fsSL https://github.com/hatimbenayad/pocket-pty/releases/latest/download/pocket-pty-v0.1.0-aarch64-apple-darwin.tar.gz | tar -xz
+sudo mv pocket-pty /usr/local/bin/pocket-pty
+```
+
+**Linux (x86_64):**
+```sh
+curl -fsSL https://github.com/hatimbenayad/pocket-pty/releases/latest/download/pocket-pty-v0.1.0-x86_64-unknown-linux-gnu.tar.gz | tar -xz
+sudo mv pocket-pty /usr/local/bin/pocket-pty
+```
+
+**Windows (PowerShell x64):**
+```powershell
+irm https://github.com/hatimbenayad/pocket-pty/releases/latest/download/pocket-pty-v0.1.0-x86_64-pc-windows-msvc.zip -OutFile pocket-pty.zip
+Expand-Archive pocket-pty.zip -DestinationPath "$env:LOCALAPPDATA\pocket-pty" -Force
+```
+
 
 ### Build from Source
 

@@ -116,7 +116,10 @@ mod tests {
 
     #[test]
     fn extracts_token_from_query_string() {
-        assert_eq!(extract_token_from_query(Some("token=abc123")), Some("abc123"));
+        assert_eq!(
+            extract_token_from_query(Some("token=abc123")),
+            Some("abc123")
+        );
         assert_eq!(
             extract_token_from_query(Some("foo=1&token=deadbeef&bar=2")),
             Some("deadbeef")

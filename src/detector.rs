@@ -346,15 +346,7 @@ pub fn is_strong_prompt_line(line: &str) -> bool {
 
     // 1. Explicit yes/no confirmation tokens.
     const YES_NO_TOKENS: &[&str] = &[
-        "[y/n]",
-        "(y/n)",
-        "[yes/no]",
-        "(yes/no)",
-        "[y/n/a]",
-        "[y/n/q]",
-        "y/n?",
-        "y/n:",
-        "(y/n/a)",
+        "[y/n]", "(y/n)", "[yes/no]", "(yes/no)", "[y/n/a]", "[y/n/q]", "y/n?", "y/n:", "(y/n/a)",
     ];
     if YES_NO_TOKENS.iter().any(|pat| lower.contains(pat)) {
         return true;

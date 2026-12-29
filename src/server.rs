@@ -35,18 +35,11 @@ pub fn build_router(state: AppState) -> Router {
         .route("/app.js", get(script_handler))
         .route("/api/health", get(health_handler))
         .route("/ws", get(ws_handler))
-        .layer(middleware::from_fn_with_state(
-            state.clone(),
-            require_token,
-        ))
+        .layer(middleware::from_fn_with_state(state.clone(), require_token))
         .with_state(state)
 }
 
-async fn require_token(
-    State(state): State<AppState>,
-    req: Request,
-    next: Next,
-) -> Response {
+async fn require_token(State(state): State<AppState>, req: Request, next: Next) -> Response {
     let query_token = extract_token_from_query(req.uri().query());
     let header_token = req
         .headers()
@@ -241,13 +234,7 @@ mod tests {
         let token = SessionToken::from_raw(
             "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
         );
-        let hub = Arc::new(SessionHub::new(
-            "claude".to_string(),
-            read_only,
-            100,
-            30,
-            4,
-        ));
+        let hub = Arc::new(SessionHub::new("claude".to_string(), read_only, 100, 30, 4));
         let sink = SharedBufferWriter::default();
         let captured = Arc::clone(&sink.0);
         hub.attach_pty(Box::new(sink), None);
@@ -535,8 +522,14 @@ mod tests {
         tick_task.abort();
         server_task.abort();
 
-        assert!(saw_waiting, "expected waiting_for_input event; output={accumulated_output:?}");
-        assert!(saw_decision, "expected child to echo MOBILE_DECISION:y; output={accumulated_output:?}");
+        assert!(
+            saw_waiting,
+            "expected waiting_for_input event; output={accumulated_output:?}"
+        );
+        assert!(
+            saw_decision,
+            "expected child to echo MOBILE_DECISION:y; output={accumulated_output:?}"
+        );
         assert!(saw_exit, "expected clean exit event");
     }
 }

@@ -202,7 +202,12 @@ impl SessionHub {
 
     /// Periodically checks whether the wrapped command went idle on a prompt-like line.
     pub fn tick_detector(&self) {
-        if self.exited.lock().unwrap_or_else(|e| e.into_inner()).is_some() {
+        if self
+            .exited
+            .lock()
+            .unwrap_or_else(|e| e.into_inner())
+            .is_some()
+        {
             return;
         }
         let event = {
@@ -210,9 +215,7 @@ impl SessionHub {
             det.poll(Instant::now())
         };
         if let Some(DetectorEvent::WaitingForInput { prompt }) = event {
-            let _ = self
-                .events_tx
-                .send(ServerEvent::WaitingForInput { prompt });
+            let _ = self.events_tx.send(ServerEvent::WaitingForInput { prompt });
         }
     }
 
@@ -478,8 +481,10 @@ pub fn spawn_pty_session(
                         match event::poll(Duration::from_millis(50)) {
                             Ok(true) => match event::read() {
                                 Ok(Event::Key(key)) => {
-                                    if matches!(key.kind, KeyEventKind::Press | KeyEventKind::Repeat)
-                                    {
+                                    if matches!(
+                                        key.kind,
+                                        KeyEventKind::Press | KeyEventKind::Repeat
+                                    ) {
                                         if let Some(bytes) = key_event_to_bytes(&key) {
                                             if input_hub.write_input(&bytes, false).is_err() {
                                                 break;
@@ -691,9 +696,7 @@ pub fn run_pty_doctor_probe() -> Result<String> {
     // Close the master side while the reader thread is still actively draining to EOF.
     drop(pair.master);
 
-    let output = rx
-        .recv_timeout(Duration::from_secs(3))
-        .unwrap_or_default();
+    let output = rx.recv_timeout(Duration::from_secs(3)).unwrap_or_default();
     let _ = reader_handle.join();
 
     if !output.contains("pocket-pty-ok") {

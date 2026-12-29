@@ -409,15 +409,10 @@ pub fn is_strong_prompt_line(line: &str) -> bool {
         || lower.contains("reject")
         || lower.contains("yes");
 
-    if has_prompt_framing
+    has_prompt_framing
         && (contains_word(&lower, "allow")
             || contains_word(&lower, "approve")
             || contains_word(&lower, "permission"))
-    {
-        return true;
-    }
-
-    false
 }
 
 fn is_tui_choice_cue(line: &str) -> bool {

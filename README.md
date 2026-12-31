@@ -1,10 +1,12 @@
 # pocket-pty
 
 [![CI](https://github.com/hatimbenayad/pocket-pty/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hatimbenayad/pocket-pty/actions/workflows/ci.yml)
-[![Release](https://img.shields.io/github/v/release/hatimbenayad/=2563eb)](https://github.com/hatimbenayad/pocket-pty/releases/latest)
+[![Release](https://img.shields.io/github/v/release/hatimbenayad/pocket-pty?color=2563eb)](https://github.com/hatimbenayad/pocket-pty/releases/latest)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 **Scan a QR code to monitor and approve any local terminal coding agent from your phone — zero accounts, 100% local.**
+
+![pocket-pty desktop QR terminal and mobile approval UI](docs/demo.png)
 
 When you step away during a long run with Claude Code, Codex, OpenCode, or any interactive CLI/TUI, the agent inevitably stalls two minutes later asking `Allow bash command? [y/n]`.
 

@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2021"
 description = "Scan a QR code to monitor and approve any local terminal coding agent from your phone — zero accounts, 100% local."
 license = "MIT"
+homepage = "https://github.com/hatimbenayad/pocket-pty"
 repository = "https://github.com/hatimbenayad/pocket-pty"
 readme = "README.md"
 keywords = ["pty", "terminal", "qr-code", "mobile", "coding-agent"]
